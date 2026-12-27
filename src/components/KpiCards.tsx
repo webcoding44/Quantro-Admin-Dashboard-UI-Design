@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef } from "react";
+import { useId, useRef, useState } from "react";
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -62,7 +62,7 @@ function Sparkline({ data, dark, delay }: { data: number[]; dark: boolean; delay
   );
 
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-16 w-full overflow-visible" aria-hidden>
+    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-16 w-full overflow-visible xl:h-10" aria-hidden>
       <defs>
         <linearGradient id={`g${uid}`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#FFA81F" stopOpacity={dark ? 0.55 : 0.4} />
@@ -105,6 +105,7 @@ export default function KpiCard({
   const Icon = m.icon;
   const dark = kpi.key === "revenue";
   const card = useRef<HTMLDivElement>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
   const up = kpi.change >= 0;
   const delay = 0.75 + index * 0.09;
 
@@ -133,7 +134,7 @@ export default function KpiCard({
       ref={card}
       onPointerMove={move}
       onPointerLeave={leave}
-      className={`spot group rounded-[20px] border p-4 will-change-transform transition-shadow duration-300 hover:shadow-[0_22px_40px_-18px_rgba(0,0,0,0.35)] ${
+      className={`spot group min-h-0 rounded-[20px] border p-4 will-change-transform transition-shadow duration-300 hover:shadow-[0_22px_40px_-18px_rgba(0,0,0,0.35)] xl:p-3 ${menuOpen ? "z-50" : "z-0"} ${
         dark
           ? "spot-dark border-[#2a2a2a] bg-gradient-to-br from-[#1d1d1d] to-[#0e0e0e] text-white"
           : "border-neutral-200/80 bg-[#fafafa] text-neutral-900"
@@ -141,7 +142,7 @@ export default function KpiCard({
     >
       <div className="relative z-10 flex items-start justify-between">
         <span
-          className={`grid h-11 w-11 place-items-center rounded-xl transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-110 ${
+          className={`grid h-11 w-11 place-items-center rounded-xl transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-110 xl:h-9 xl:w-9 ${
             dark ? "bg-[#2a2a2a] text-amber-400" : m.box
           }`}
         >
@@ -149,10 +150,11 @@ export default function KpiCard({
         </span>
         <Popover
           panelClassName="w-[190px]"
+          onOpenChange={setMenuOpen}
           trigger={({ toggle }) => (
             <button
               onClick={toggle}
-              aria-label="More"
+              aria-label={`More options for ${m.label}`}
               className={`rounded-lg p-1 transition-colors ${dark ? "text-neutral-400 hover:bg-white/10 hover:text-white" : "text-neutral-400 hover:bg-neutral-200/70 hover:text-neutral-800"}`}
             >
               <EllipsisVertical size={16} />
@@ -169,13 +171,13 @@ export default function KpiCard({
         </Popover>
       </div>
 
-      <div className="relative z-10 mt-3 flex items-end justify-between gap-2">
+      <div className="relative z-10 mt-3 flex items-end justify-between gap-2 xl:mt-2">
         <div className="min-w-0">
-          <p className={`text-[13px] font-medium ${dark ? "text-neutral-300" : "text-neutral-500"}`}>{m.label}</p>
-          <p className="mt-1 text-[28px] font-bold leading-none tracking-tight tabular-nums">
+          <p className={`text-[13px] font-medium xl:text-xs ${dark ? "text-neutral-300" : "text-neutral-500"}`}>{m.label}</p>
+          <p className="mt-1 text-[28px] font-bold leading-none tracking-tight tabular-nums xl:text-[23px]">
             <CountUp value={kpi.value} format={m.fmt} delay={delay} duration={1.8} />
           </p>
-          <p className="mt-3 flex items-center gap-1 text-[11px] font-medium whitespace-nowrap">
+          <p className="mt-3 flex items-center gap-1 text-[11px] font-medium whitespace-nowrap xl:mt-2 xl:text-[10px]">
             <span
               className={`inline-flex items-center gap-0.5 font-semibold ${
                 up ? (dark ? "text-emerald-400" : "text-emerald-600") : dark ? "text-rose-400" : "text-rose-500"
@@ -188,7 +190,7 @@ export default function KpiCard({
             <span className={dark ? "text-neutral-500" : "text-neutral-400"}>from {compare}</span>
           </p>
         </div>
-        <div className="w-[44%] max-w-[150px] shrink-0 transition-transform duration-500 group-hover:scale-[1.06]">
+        <div className="w-[44%] max-w-[150px] shrink-0 transition-transform duration-500 group-hover:scale-[1.06] xl:max-w-[120px]">
           <Sparkline data={kpi.spark} dark={dark} delay={delay} />
         </div>
       </div>

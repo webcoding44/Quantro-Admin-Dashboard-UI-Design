@@ -41,7 +41,7 @@ export default function RecentOrders({
 }: {
   orders: Order[];
   query: string;
-  onStatus: (id: number, s: OrderStatus) => void;
+  onStatus: (id: string, s: OrderStatus) => void;
 }) {
   const { notify } = useUi();
   const [expanded, setExpanded] = useState(false);
@@ -77,7 +77,7 @@ export default function RecentOrders({
     <div
       id="sec-orders"
       data-intro="card"
-      className="spot rounded-[20px] border border-neutral-200/80 bg-white p-5 transition-shadow duration-300 hover:shadow-[0_20px_40px_-24px_rgba(0,0,0,0.25)]"
+      className="spot min-h-0 rounded-[20px] border border-neutral-200/80 bg-white p-5 transition-shadow duration-300 hover:shadow-[0_20px_40px_-24px_rgba(0,0,0,0.25)] 2xl:p-3"
     >
       <div className="relative z-10 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
@@ -95,7 +95,7 @@ export default function RecentOrders({
         </button>
       </div>
 
-      <div ref={body} className="relative z-10 mt-3 space-y-0.5">
+      <div ref={body} className="relative z-10 mt-3 space-y-0.5 2xl:mt-2">
         {shown.length === 0 && (
           <div className="grid place-items-center gap-1 py-10 text-center text-xs text-neutral-400">
             <SearchX size={22} />
@@ -107,10 +107,10 @@ export default function RecentOrders({
             key={o.id}
             data-row
             {...(i >= 4 ? { "data-extra": true } : {})}
-            className="group flex items-center gap-3 rounded-xl px-2.5 py-2.5 transition-all duration-300 hover:translate-x-1 hover:bg-neutral-50"
+            className="group flex items-center gap-3 rounded-xl px-2.5 py-2.5 transition-all duration-300 hover:translate-x-1 hover:bg-neutral-50 2xl:gap-2 2xl:px-2 2xl:py-1"
           >
             <span
-              className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-[11px] font-bold transition-transform duration-300 group-hover:scale-110 ${TONES[o.id % TONES.length]}`}
+              className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-[11px] font-bold transition-transform duration-300 group-hover:scale-110 2xl:h-7 2xl:w-7 ${TONES[Number(o.id.slice(-1)) % TONES.length]}`}
             >
               {initials(o.customer)}
             </span>

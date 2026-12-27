@@ -5,6 +5,15 @@ export const money = (n: number, d = 0) =>
 
 export const int = (n: number) => Math.round(n).toLocaleString("en-US");
 
+export function percentChange(current: number, previous: number, digits = 1) {
+  return previous === 0 ? 0 : Number((((current - previous) / Math.abs(previous)) * 100).toFixed(digits));
+}
+
+export function formatDate(value: string | Date, options: Intl.DateTimeFormatOptions = { month: "short", day: "numeric", year: "numeric" }) {
+  const date = value instanceof Date ? value : new Date(`${value.slice(0, 10)}T12:00:00`);
+  return Number.isNaN(date.getTime()) ? "—" : date.toLocaleDateString("en-US", options);
+}
+
 export const kfmt = (n: number) => (n >= 1000 ? `$${+(n / 1000).toFixed(1)}K` : `$${Math.round(n)}`);
 
 export const initials = (name: string) =>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <defs>
+    <linearGradient id="quantro" x1="6" y1="5" x2="35" y2="36" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFB020"/>
+      <stop offset="1" stop-color="#F28C00"/>
+    </linearGradient>
+  </defs>
+  <rect width="40" height="40" rx="11" fill="#151515"/>
+  <rect x="5.4" y="7" width="10" height="27" rx="5" fill="url(#quantro)" transform="rotate(14 10.4 20.5)"/>
+  <rect x="19" y="5" width="10" height="20" rx="5" fill="url(#quantro)" transform="rotate(14 24 15)" opacity=".94"/>
+  <circle cx="31" cy="31" r="4" fill="#FFD25E"/>
+</svg>

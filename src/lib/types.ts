@@ -36,11 +36,20 @@ export type Product = {
 };
 
 export type Order = {
-  id: number;
+  id: string;
   code: string;
   customer: string;
   amount: number;
   status: OrderStatus;
+};
+
+export type Customer = {
+  id: number;
+  name: string;
+  email: string;
+  orders: number;
+  spent: number;
+  joined: string;
 };
 
 export type LocationStat = {
@@ -64,6 +73,7 @@ export type DashboardData = {
   categories: CategorySale[];
   products: Product[];
   orders: Order[];
+  customers: Customer[];
   locations: LocationStat[];
   map: MapData;
 };

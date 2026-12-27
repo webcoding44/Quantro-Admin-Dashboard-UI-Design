@@ -35,7 +35,7 @@ export default function TopProducts({ products, query }: { products: Product[]; 
     <div
       id="sec-products"
       data-intro="card"
-      className="spot rounded-[20px] border border-neutral-200/80 bg-white p-5 transition-shadow duration-300 hover:shadow-[0_20px_40px_-24px_rgba(0,0,0,0.25)]"
+      className="spot min-h-0 rounded-[20px] border border-neutral-200/80 bg-white p-5 transition-shadow duration-300 hover:shadow-[0_20px_40px_-24px_rgba(0,0,0,0.25)] 2xl:p-3"
     >
       <div className="relative z-10 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
@@ -53,8 +53,8 @@ export default function TopProducts({ products, query }: { products: Product[]; 
         </button>
       </div>
 
-      <div ref={body} className="relative z-10 mt-4">
-        <div className="grid grid-cols-[1fr_52px_74px_58px] gap-2 rounded-lg bg-neutral-50 px-3 py-2 text-[10.5px] font-semibold text-neutral-400 sm:grid-cols-[1fr_60px_80px_64px]">
+      <div ref={body} className="relative z-10 mt-4 2xl:mt-2">
+        <div className="grid grid-cols-[1fr_52px_74px_58px] gap-2 rounded-lg bg-neutral-50 px-3 py-2 text-[10.5px] font-semibold text-neutral-400 sm:grid-cols-[1fr_60px_80px_64px] 2xl:px-2 2xl:py-1">
           <span>Product</span>
           <span className="text-right">Orders</span>
           <span className="text-right">Revenue</span>
@@ -73,10 +73,10 @@ export default function TopProducts({ products, query }: { products: Product[]; 
             key={p.id}
             data-row
             {...(i >= 4 ? { "data-extra": true } : {})}
-            className="group relative grid cursor-default grid-cols-[1fr_52px_74px_58px] items-center gap-2 rounded-xl px-3 py-2 text-[12.5px] transition-all duration-300 hover:translate-x-1 hover:bg-neutral-50 sm:grid-cols-[1fr_60px_80px_64px]"
+            className="group relative grid cursor-default grid-cols-[1fr_52px_74px_58px] items-center gap-2 rounded-xl px-3 py-2 text-[12.5px] transition-all duration-300 hover:translate-x-1 hover:bg-neutral-50 sm:grid-cols-[1fr_60px_80px_64px] 2xl:px-2 2xl:py-0.5 2xl:text-[11px]"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <span className="relative grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-lg bg-[#1b1b1b] text-base transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3">
+              <span className="relative grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-lg bg-[#1b1b1b] text-base transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3 2xl:h-7 2xl:w-7">
                 {p.image ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={p.image} alt={p.name} className="h-full w-full object-cover" />

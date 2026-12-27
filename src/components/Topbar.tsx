@@ -17,6 +17,9 @@ import {
 import { PERIODS, type OrderStatus, type Period } from "@/lib/types";
 import { gsap } from "@/lib/gsap";
 import { Popover, PopItem, useUi } from "./ui";
+import { useRouter } from "next/navigation";
+import { initials } from "@/lib/format";
+import { useDemoStore } from "@/lib/demo-store";
 
 const STATUSES: OrderStatus[] = ["Completed", "Processing", "Pending"];
 
@@ -45,6 +48,8 @@ export default function Topbar({
   onMenu: () => void;
 }) {
   const { notify } = useUi();
+  const router = useRouter();
+  const { settings } = useDemoStore();
   const input = useRef<HTMLInputElement>(null);
   const bell = useRef<HTMLSpanElement>(null);
   const [unread, setUnread] = useState(true);
@@ -74,13 +79,12 @@ export default function Topbar({
     "grid h-11 w-11 place-items-center rounded-xl border border-white/[0.07] bg-[#1d1d1d] text-neutral-300 transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-400/40 hover:bg-[#242424] hover:text-white";
 
   return (
-    <header className="flex items-center gap-3 px-3 py-3 lg:px-5 lg:py-4 lg:pl-3">
-      <button data-intro="top" onClick={onMenu} className={`${btn} lg:hidden`} aria-label="Open menu">
+    <header className="flex h-16 flex-none items-center gap-3 px-3 py-2 lg:px-5 lg:pl-3">
+      <button onClick={onMenu} className={`${btn} lg:hidden`} aria-label="Open menu">
         <Menu size={18} />
       </button>
 
       <div
-        data-intro="top"
         className={`group relative flex h-11 max-w-[520px] flex-1 items-center gap-2.5 rounded-xl border bg-[#1d1d1d] pl-3.5 pr-1.5 transition-all duration-300 ${
           focus ? "border-amber-400/60 shadow-[0_0_0_4px_rgba(245,158,11,0.12)]" : "border-white/[0.07] hover:border-white/20"
         }`}
@@ -88,6 +92,7 @@ export default function Topbar({
         <Search size={16} className={`transition-colors ${focus ? "text-amber-400" : "text-neutral-500"}`} />
         <input
           ref={input}
+          aria-label="Search dashboard records"
           value={q}
           onChange={(e) => setQ(e.target.value)}
           onFocus={() => setFocus(true)}
@@ -150,7 +155,7 @@ export default function Topbar({
 
       <div className="flex-1 lg:hidden" />
 
-      <div data-intro="top" className="hidden md:block">
+      <div className="hidden md:block">
         <Popover
           panelClassName="w-[250px]"
           trigger={({ toggle, open }) => (
@@ -184,7 +189,7 @@ export default function Topbar({
         </Popover>
       </div>
 
-      <div data-intro="top">
+      <div>
         <Popover
           panelClassName="w-[310px]"
           trigger={({ toggle }) => (
@@ -237,22 +242,18 @@ export default function Topbar({
         </Popover>
       </div>
 
-      <div data-intro="top">
+      <div>
         <Popover
           panelClassName="w-[200px]"
           trigger={({ toggle, open }) => (
             <button
               onClick={toggle}
+              aria-label="Open profile menu"
               className="group flex h-11 items-center gap-2.5 rounded-xl py-1 pl-1 pr-2 transition-colors hover:bg-white/[0.05]"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/img/avatar.jpg"
-                alt="Alex Carter"
-                className="h-9 w-9 rounded-full object-cover ring-2 ring-white/10 transition-all duration-300 group-hover:ring-amber-400/70"
-              />
+              <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-amber-300 to-orange-500 text-[11px] font-bold text-neutral-950 ring-2 ring-white/10 transition-all duration-300 group-hover:ring-amber-400/70">{initials(settings.name)}</span>
               <span className="hidden text-left sm:block">
-                <span className="block text-[13px] font-semibold leading-tight text-white">Alex Carter</span>
+                <span className="block text-[13px] font-semibold leading-tight text-white">{settings.name}</span>
                 <span className="block text-[11px] leading-tight text-neutral-500">Admin</span>
               </span>
               <ChevronDown size={14} className={`hidden text-neutral-500 transition-transform duration-300 sm:block ${open ? "rotate-180" : ""}`} />
@@ -261,10 +262,10 @@ export default function Topbar({
         >
           {(close) => (
             <>
-              <PopItem icon={<User size={15} />} onClick={() => { notify("Opening your profile…"); close(); }}>
+              <PopItem icon={<User size={15} />} onClick={() => { router.push("/settings"); close(); }}>
                 My profile
               </PopItem>
-              <PopItem icon={<Settings size={15} />} onClick={() => { notify("Opening settings…"); close(); }}>
+              <PopItem icon={<Settings size={15} />} onClick={() => { router.push("/settings"); close(); }}>
                 Settings
               </PopItem>
               <PopItem icon={<LogOut size={15} />} onClick={() => { notify("You are signed in as the demo admin"); close(); }}>

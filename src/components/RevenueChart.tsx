@@ -8,7 +8,7 @@ import { PERIODS, type DailyStat, type Period } from "@/lib/types";
 import { Segmented, Select, useInViewOnce, useUi } from "./ui";
 
 type Metric = "revenue" | "orders";
-const H = 250;
+const H = 128;
 const PAD = { l: 46, r: 14, t: 18, b: 32 };
 
 export default function RevenueChart({
@@ -40,7 +40,7 @@ export default function RevenueChart({
   }, [daily, period]);
 
   const values = rows.map((r) => r[metric]);
-  const { top, step } = useMemo(() => niceScale(Math.max(...values) * 1.08, 4), [values.join(",")]); // eslint-disable-line react-hooks/exhaustive-deps
+  const { top, step } = niceScale(Math.max(...values) * 1.08, 4);
   const iw = W - PAD.l - PAD.r;
   const ih = H - PAD.t - PAD.b;
   const x = (i: number) => PAD.l + (i / Math.max(rows.length - 1, 1)) * iw;
@@ -124,7 +124,7 @@ export default function RevenueChart({
       id="sec-revenue"
       ref={cardRef}
       data-intro="card"
-      className="spot group/card rounded-[20px] border border-neutral-200/80 bg-white p-5 shadow-[0_1px_0_rgba(0,0,0,0.02)] transition-shadow duration-300 hover:shadow-[0_20px_40px_-24px_rgba(0,0,0,0.25)]"
+      className="spot group/card min-h-0 rounded-[20px] border border-neutral-200/80 bg-white p-5 shadow-[0_1px_0_rgba(0,0,0,0.02)] transition-shadow duration-300 hover:shadow-[0_20px_40px_-24px_rgba(0,0,0,0.25)] 2xl:p-3"
     >
       <div className="relative z-10 flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-start gap-3">
@@ -151,7 +151,7 @@ export default function RevenueChart({
         </div>
       </div>
 
-      <div ref={plot} className="relative z-10 mt-3 select-none" style={{ height: H }}>
+      <div ref={plot} className="relative z-10 mt-3 select-none 2xl:mt-2" style={{ height: H }}>
         <svg width={W} height={H} className="absolute inset-0 overflow-visible">
           <defs>
             <linearGradient id="revArea" x1="0" y1="0" x2="0" y2="1">

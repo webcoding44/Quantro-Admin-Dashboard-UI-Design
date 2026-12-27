@@ -124,12 +124,14 @@ export function CountUp({
 export function Popover({
   trigger,
   children,
+  onOpenChange,
   align = "right",
   className = "",
   panelClassName = "",
 }: {
   trigger: (p: { open: boolean; toggle: () => void }) => ReactNode;
   children: (close: () => void) => ReactNode;
+  onOpenChange?: (open: boolean) => void;
   align?: "left" | "right";
   className?: string;
   panelClassName?: string;
@@ -137,23 +139,11 @@ export function Popover({
   const [open, setOpen] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
   const panel = useRef<HTMLDivElement>(null);
-  const closing = useRef(false);
-
-  const close = useCallback(() => {
-    if (!panel.current || closing.current) return;
-    closing.current = true;
-    gsap.to(panel.current, {
-      opacity: 0,
-      y: -6,
-      scale: 0.97,
-      duration: 0.16,
-      ease: "power2.in",
-      onComplete: () => {
-        closing.current = false;
-        setOpen(false);
-      },
-    });
-  }, []);
+  const changeOpen = useCallback((value: boolean) => {
+    setOpen(value);
+    onOpenChange?.(value);
+  }, [onOpenChange]);
+  const close = useCallback(() => changeOpen(false), [changeOpen]);
 
   useEffect(() => {
     if (!open) return;
@@ -188,7 +178,7 @@ export function Popover({
 
   return (
     <div ref={wrap} className={`relative ${className}`}>
-      {trigger({ open, toggle: () => (open ? close() : setOpen(true)) })}
+      {trigger({ open, toggle: () => (open ? close() : changeOpen(true)) })}
       {open && (
         <div
           ref={panel}

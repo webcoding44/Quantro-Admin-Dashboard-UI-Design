@@ -7,10 +7,10 @@ import { PERIODS, type CategorySale, type Period } from "@/lib/types";
 import { kfmt, money } from "@/lib/format";
 import { CountUp, Select, useInViewOnce, useUi } from "./ui";
 
-const R = 74;
+const R = 52;
 const C = 2 * Math.PI * R;
 const GAP = 3;
-const SW = 30;
+const SW = 24;
 
 export default function DonutChart({
   categories,
@@ -30,15 +30,19 @@ export default function DonutChart({
   const items = useMemo(() => {
     const list = categories.filter((c) => c.period === period).sort((a, b) => a.position - b.position);
     const total = list.reduce((s, c) => s + c.amount, 0);
-    let start = 0;
+    const mapped = list.reduce<{ items: (CategorySale & { pct: number; start: number; len: number })[]; offset: number }>(
+      (acc, c) => {
+        const len = (c.amount / total) * C;
+        return {
+          offset: acc.offset + len,
+          items: [...acc.items, { ...c, pct: Math.round((c.amount / total) * 100), start: acc.offset, len }],
+        };
+      },
+      { items: [], offset: 0 },
+    );
     return {
       total,
-      list: list.map((c) => {
-        const len = (c.amount / total) * C;
-        const seg = { ...c, pct: Math.round((c.amount / total) * 100), start, len };
-        start += len;
-        return seg;
-      }),
+      list: mapped.items,
     };
   }, [categories, period]);
 
@@ -86,7 +90,7 @@ export default function DonutChart({
       id="sec-category"
       ref={cardRef}
       data-intro="card"
-      className="spot rounded-[20px] border border-neutral-200/80 bg-white p-5 transition-shadow duration-300 hover:shadow-[0_20px_40px_-24px_rgba(0,0,0,0.25)]"
+      className="spot min-h-0 rounded-[20px] border border-neutral-200/80 bg-white p-5 transition-shadow duration-300 hover:shadow-[0_20px_40px_-24px_rgba(0,0,0,0.25)] 2xl:p-3"
     >
       <div className="relative z-10 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
@@ -98,8 +102,8 @@ export default function DonutChart({
         <Select<Period> compact value={period} onChange={onPeriod} options={PERIODS.map((p) => ({ value: p.value, label: p.label }))} />
       </div>
 
-      <div className="relative z-10 mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-4 sm:flex-nowrap">
-        <div className="relative h-[184px] w-[184px] shrink-0">
+      <div className="relative z-10 mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-4 sm:flex-nowrap 2xl:mt-2 2xl:gap-x-3">
+        <div className="relative h-[184px] w-[184px] shrink-0 2xl:h-[128px] 2xl:w-[128px]">
           <svg viewBox="0 0 200 200" className="h-full w-full -rotate-90 overflow-visible">
             <circle cx="100" cy="100" r={R} fill="none" stroke="#f4f4f5" strokeWidth={SW} />
             {items.list.map((s, i) => (
@@ -127,12 +131,12 @@ export default function DonutChart({
               {h ? (
                 <>
                   <p className="text-[11px] font-medium text-neutral-400">{h.name}</p>
-                  <p className="text-xl font-bold leading-tight tabular-nums">{money(h.amount)}</p>
+                  <p className="max-w-full whitespace-nowrap text-[clamp(12px,1vw,16px)] font-bold leading-tight tabular-nums">{money(h.amount)}</p>
                   <p className="text-[11px] font-semibold text-amber-600">{h.pct}% of sales</p>
                 </>
               ) : (
                 <>
-                  <p className="text-[25px] font-extrabold leading-tight tracking-tight tabular-nums">
+                  <p className="max-w-full whitespace-nowrap text-[clamp(12px,1vw,16px)] font-extrabold leading-tight tracking-tight tabular-nums">
                     <CountUp value={items.total} active={active} format={kfmt} duration={1.8} />
                   </p>
                   <p className="text-[11px] font-medium text-neutral-400">Total Sales</p>

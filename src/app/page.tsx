@@ -1,7 +1,6 @@
 import Dashboard from "@/components/Dashboard";
-import { getDashboardData } from "@/lib/data";
+import { getMapData } from "@/lib/map";
 
 export default function HomePage() {
-  const data = getDashboardData();
-  return <Dashboard data={data} />;
+  return <Dashboard map={getMapData()} />;
 }

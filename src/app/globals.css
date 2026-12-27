@@ -10,16 +10,14 @@
 html,
 body {
   height: 100%;
-  background: #0a0a0a;
+  overflow: hidden;
+  background: #111;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
 body {
-  background:
-    radial-gradient(900px 500px at 12% -10%, rgba(245, 158, 11, 0.12), transparent 60%),
-    radial-gradient(700px 500px at 100% 110%, rgba(255, 203, 71, 0.08), transparent 60%),
-    #0a0a0a;
+  background: #111;
   color: #111;
 }
 
@@ -118,4 +116,62 @@ body {
 
 input::placeholder {
   color: #8a8a8a;
+}
+
+/* Keep the complete navigation stack inside compact laptop and kiosk heights. */
+@media (max-height: 460px) {
+  .quantro-sidebar {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  .quantro-sidebar > div:first-child {
+    height: 30px;
+    min-height: 30px;
+    margin-bottom: 4px;
+  }
+  .quantro-sidebar .quantro-nav-item {
+    height: clamp(25px, 6vh, 29px);
+    min-height: 25px;
+    gap: 7px;
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+  .quantro-sidebar nav {
+    gap: 1px;
+  }
+  .quantro-sidebar > div:last-child {
+    min-height: 38px;
+    padding-top: 5px;
+  }
+}
+
+@media (max-height: 360px) {
+  .quantro-sidebar .quantro-nav-item {
+    height: 24px;
+    min-height: 24px;
+  }
+}
+
+@media (max-height: 300px) {
+  .quantro-sidebar {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+  .quantro-sidebar > div:first-child {
+    height: 24px;
+    min-height: 24px;
+    margin-bottom: 2px;
+  }
+  .quantro-sidebar .quantro-nav-item {
+    height: 20px;
+    min-height: 20px;
+  }
+  .quantro-sidebar .quantro-nav-item > span:first-child {
+    width: 20px;
+    height: 20px;
+  }
+  .quantro-sidebar > div:last-child {
+    min-height: 26px;
+    padding-top: 2px;
+  }
 }

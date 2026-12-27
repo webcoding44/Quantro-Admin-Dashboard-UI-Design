@@ -110,7 +110,7 @@ export default function LocationMap({
       id="sec-location"
       ref={cardRef}
       data-intro="card"
-      className="spot rounded-[20px] border border-neutral-200/80 bg-white p-5 transition-shadow duration-300 hover:shadow-[0_20px_40px_-24px_rgba(0,0,0,0.25)]"
+      className="spot min-h-0 rounded-[20px] border border-neutral-200/80 bg-white p-5 transition-shadow duration-300 hover:shadow-[0_20px_40px_-24px_rgba(0,0,0,0.25)] 2xl:p-3"
     >
       <div className="relative z-10 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
@@ -122,8 +122,8 @@ export default function LocationMap({
         <Select<Period> compact value={period} onChange={onPeriod} options={PERIODS.map((p) => ({ value: p.value, label: p.label }))} />
       </div>
 
-      <div className="relative z-10 mt-3">
-        <svg ref={svg} viewBox={`0 0 ${map.width} ${map.height}`} className="h-auto w-full overflow-visible">
+      <div className="relative z-10 mt-3 2xl:mt-2">
+        <svg ref={svg} viewBox={`0 0 ${map.width} ${map.height}`} className="mx-auto h-auto w-full overflow-visible 2xl:h-[140px] 2xl:max-w-[270px]">
           <defs>
             <clipPath id="mapClip">
               <rect ref={clip} x="-2" y="-10" width={map.width + 4} height={map.height + 20} />
@@ -170,7 +170,7 @@ export default function LocationMap({
         </div>
       </div>
 
-      <div className="relative z-10 mt-2 flex items-center justify-between text-[11px] text-neutral-400">
+      <div className="relative z-10 mt-2 flex items-center justify-between text-[11px] text-neutral-400 2xl:mt-1 2xl:text-[10px]">
         <div className="flex items-center gap-2">
           Low
           <span className="h-1.5 w-20 rounded-full bg-gradient-to-r from-amber-200 via-amber-400 to-orange-600" />
